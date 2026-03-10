@@ -1,24 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from 'react';
+import NavbarComponent from './components/Navbar/Navbar';
+import AddAppointmentForm from './components/AddAppointmentForm/AddAppointmentForm';
+import AppointmentList from './components/AppointmentList/AppointmentList';
+import DoctorOverview from './components/DoctorOverview/DoctorOverview';
+import GlobalStyles from './components/GlobalStyles';
+import { AppWrapper, MainContent, Sidebar, Content } from './App.styles';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {/* GlobalStyles applies reset and base styles to entire app */}
+      <GlobalStyles />
+
+      <AppWrapper>
+        {/* Top Navigation Bar */}
+        <NavbarComponent />
+
+        {/* Two Column Layout */}
+        <MainContent>
+          {/* Left Column */}
+          <Sidebar>
+            <AddAppointmentForm />
+            <DoctorOverview />
+          </Sidebar>
+
+          {/* Right Column */}
+          <Content>
+            <AppointmentList />
+          </Content>
+        </MainContent>
+      </AppWrapper>
+    </>
   );
 }
 
